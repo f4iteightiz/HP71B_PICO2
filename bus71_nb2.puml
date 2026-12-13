@@ -1,0 +1,65 @@
+@startuml
+
+clock clk with period 1
+binary "STR" as str
+binary "CD" as cd
+binary "B0" as b0
+binary "B1" as b1
+binary "B2" as b2
+binary "B3" as b3
+concise "Bus" as bus
+
+!procedure $setBits($v3, $v2, $v1, $v0)
+  !$val = ($v3 * 8) + ($v2 * 4) + ($v1 * 2) + $v0
+  !$hex = %upper(%dec2hex($val))
+  !$busLabel = "0x" + $hex
+  ' Pad 1-digit hex values (0..F) with a leading zero if you want 0x00 style
+  !if ($v0 == 1)
+    b0 is high
+  !else
+    b0 is low
+  !endif
+  !if ($v1 == 1)
+    b1 is high
+  !else
+    b1 is low
+  !endif
+  !if ($v2 == 1)
+    b2 is high
+  !else
+    b2 is low
+  !endif
+  !if ($v3 == 1)
+    b3 is high
+  !else
+    b3 is low
+  !endif
+  bus is "$busLabel"
+!endprocedure
+
+@0 as :start
+@5 as :str_low
+@10 as :str_high
+@:str_low-2 as :str_lowMinus2
+
+
+@:start
+str is high
+$setBits(0, 0, 0, 0)
+
+
+@:str_low
+str is low
+
+
+@:str_high
+str is high
+
+
+@:str_lowMinus2
+' b3=1, b2=1, b1=0, b0=1 -> binary 1101 -> 0xD
+$setBits(1, 1, 0, 1)
+
+@:str_high+6
+$setBits(0, 0, 0, 0)
+@enduml
